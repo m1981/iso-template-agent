@@ -74,6 +74,18 @@ Format:
 ### Q-12 Propozycja: warstwy kontekstu i pakiety praktyk
 - notes: plik Użytkownika PROPOSAL-CONTEXT-AND-PRACTICE-PACKAGES.md (D-66). Tematy poza D-68 i D-69: krótszy AGENTS.md i ładowanie kontekstu według zadania (K0–K6); minimalny start z profilem ryzyka i definicją ukończenia; zakres szablonu: sama specyfikacja czy cały cykl z kodem i TDD; rejestr aktywacji pakietów praktyk (available, proposed, pilot, active…); pomiar wartości praktyk (słuszna uwaga: kryterium 1 pilota Q-03 jest nierozstrzygające); strona ISO rozdzielająca wsparcie przez szablon, zastosowanie w projekcie, wykonanie i ocenę zgodności; zmiana kontraktu (co agent rozstrzyga sam, commit na spójną zmianę zamiast na odpowiedź). Wróć po wydaniu v1.0.0 albo wcześniej, gdy któryś temat zablokuje pilota
 
+## Decyzja uruchomienia pilota RKD — 2026-11-08
+
+Michał odpowiedział **„D1: tak”** na: „Przyjąć pakiet i zlecić agentowi RKD wykonanie raportu geometrii 001 według kontraktu v0.2”. Przyjęty pakiet: [rozpoznanie §8](../reference/process-modeling/rkd-reconnaissance.md#8-przekazanie-pilota--pakiet-a-27); kontrakt v0.2 na commicie `16ec55e643b784c43407ec7ea0b854535b218734`. Decyzja zleca przekazanie i wykonanie ograniczonego raportu w RKD z TDD, dowodami i odrębnym przeglądem; odbiór przez Michała pozostaje niewykonany. Nie upoważnia do zmiany DEC, chronionych źródeł, cudzych zmian, commita, pushu ani produkcji. Podział odpowiedzialności i zapisów według pakietu; nie zamyka całego OQ-16.
+
+Zapis decyzji w prozie zachowuje istniejący schemat D-nn bez jego zmiany lub ponownego użycia identyfikatora; ciągłość wykonania: A-28 i Z-103 w jedynym planie/rejestrze laboratoryjnym. Prowadzący przekazuje zadanie; wykonawca prowadzi plan i dowody w RKD.
+
+## Zmiana raportu RKD: odstęp jako wejście — 2026-11-09
+
+Michał wskazał preferencję: „wolabym nazwac jakos ta ceche/wymiar 1mm w wyliczac 299 dla tego typu konstrykcji”, następnie polecił **„Dalej”** po rekomendacji przygotowania zmiany kontraktu. Wykonano A-30: [v0.3](../reference/process-modeling/rkd-geometry-contract-v0.3.md), zadany `top_back_gap`, obliczany `top_panel_depth`, schema2 i kryteria zmiany. Nominalna geometria pozostaje zgodna z DEC-54–62; nie zmieniono wymagań RKD ani przypiętej v0.2.
+
+**Do decyzji o wykonaniu:** rekomendacja — zlecić wykonawcy RKD wdrożenie przygotowanej v0.3 w TDD i w istniejącej karcie pracy, z nowymi dowodami, bez commita/pushu i bez nadpisania starego pakietu. Obecne zlecenie implementacji wskazuje v0.2; „Dalej” w tym kroku dotyczyło przygotowania nowej podstawy. Właściciel decyzji: Michał; po zgodzie prowadzący przypina przekazywaną wersję, a wykonawca aktualizuje kartę RKD. Bez zgody dotychczasowy program pozostaje przy v0.2. Odbiór T12/G06 nadal otwarty i odrębny od zlecenia implementacji. Nie otwieramy dodatkowej decyzji o każdym technicznym szczególe kontraktu.
+
 ## Rozstrzygnięte
 
 ### D-99 Commit dotychczasowej pracy i wykonanie F5

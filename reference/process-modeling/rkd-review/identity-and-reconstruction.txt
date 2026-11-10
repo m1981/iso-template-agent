@@ -1,0 +1,47 @@
+source-version.txt: 63e86b9dac09532fd4d70ffeae5acef0c64b19baf56fcd583956b0aa2675d196 OK
+implementation.patch: 27cac2b64e88d9981164405bbcd9b4ff1cfa93ba9aa35acf69c1e24690886e13 OK
+contract pinned hash OK
+snapshot OK .githooks/commit-msg
+snapshot OK .protected
+snapshot OK AGENTS.md
+snapshot OK README.md
+snapshot OK RKD-wymagania.md
+snapshot OK doc/core/karta-pracy.md
+snapshot OK evidence/geometry-001/01-core-red.txt
+snapshot OK evidence/geometry-001/02-core-green.txt
+snapshot OK evidence/geometry-001/03-report-red.txt
+snapshot OK evidence/geometry-001/04-integration.txt
+snapshot OK evidence/geometry-001/05-mutations.txt
+snapshot OK evidence/geometry-001/06-regression.txt
+snapshot OK evidence/geometry-001/07-report-run.txt
+snapshot OK evidence/geometry-001/08-preservation.txt
+snapshot OK evidence/geometry-001/09-reproduction.txt
+snapshot OK evidence/geometry-001/README.md
+snapshot OK evidence/geometry-001/implementation.patch
+snapshot OK evidence/geometry-001/report-001.csv
+snapshot OK examples/geometry-001.json
+snapshot OK src/rkd/__init__.py
+snapshot OK src/rkd/__main__.py
+snapshot OK src/rkd/adapters/__init__.py
+snapshot OK src/rkd/adapters/inputs/__init__.py
+snapshot OK src/rkd/adapters/inputs/geometry_json.py
+snapshot OK src/rkd/adapters/production/__init__.py
+snapshot OK src/rkd/adapters/production/geometry_csv.py
+snapshot OK src/rkd/application/__init__.py
+snapshot OK src/rkd/application/geometry_report.py
+snapshot OK src/rkd/core/README.md
+snapshot OK src/rkd/core/__init__.py
+snapshot OK src/rkd/core/construction.py
+snapshot OK src/rkd/core/estimating.py
+snapshot OK src/rkd/core/manufacturing.py
+snapshot OK src/rkd/core/model.py
+snapshot OK src/rkd/core/validation.py
+snapshot OK src/rkd/diagnostics.py
+snapshot OK tests/core/README.md
+snapshot OK tests/core/test_geometry.py
+snapshot OK tests/core/test_geometry_report.py
+snapshot OK tools/check_geometry_mutations.py
+snapshot OK tools/guard.py
+snapshot OK tools/guard_test.py
+['git', 'apply', '--check', '/Users/michal/PycharmProjects/rkd/evidence/geometry-001/implementation.patch']: 0 
+['git', 'apply', '/Users/michal/PycharmProjects/rkd/evidence/geometry-001/implementation.patch']: 0 

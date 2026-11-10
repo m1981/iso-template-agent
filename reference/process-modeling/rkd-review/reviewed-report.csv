@@ -1,0 +1,14 @@
+case_id,scope,quantity_id,label,kind,value,unit,basis,expression,source_decisions
+001,geometry_only_not_for_production,internal_width,Światło między bokami,calculated,564,mm,length,600 - 2 * 18,DEC-54;DEC-55
+001,geometry_only_not_for_production,back_width,Szerokość HDF przed wycięciami,calculated,580,mm,length,600 - 2 * 18 + 2 * 9 - 2 * 1,DEC-54;DEC-55;DEC-57
+001,geometry_only_not_for_production,back_height,Wysokość HDF przed wycięciami,calculated,989,mm,length,(1000 - 2) - (18 - 9),DEC-54;DEC-59
+001,geometry_only_not_for_production,back_thickness,Grubość HDF,given,3,mm,length,input:back_thickness,DEC-57
+001,geometry_only_not_for_production,back_bottom,Dolna krawędź HDF,calculated,9,mm,from_bottom,18 - 9,DEC-59
+001,geometry_only_not_for_production,back_top,Górna krawędź HDF,calculated,998,mm,from_bottom,1000 - 2,DEC-54;DEC-59
+001,geometry_only_not_for_production,back_front,Przednia powierzchnia HDF,calculated,300,mm,from_front,320 - 20,DEC-54;DEC-58
+001,geometry_only_not_for_production,back_rear,Tylna powierzchnia HDF,calculated,303,mm,from_front,320 - 20 + 3,DEC-54;DEC-57;DEC-58
+001,geometry_only_not_for_production,groove_front,Przednia ściana rowka,calculated,300,mm,from_front,320 - 20,DEC-54;DEC-58;DEC-62
+001,geometry_only_not_for_production,groove_rear,Tylna ściana rowka,calculated,304,mm,from_front,320 - 20 + 4,DEC-54;DEC-58;DEC-61;DEC-62
+001,geometry_only_not_for_production,back_rear_clearance,Luz za HDF w rowku,calculated,1,mm,length,4 - 3,DEC-57;DEC-61;DEC-62
+001,geometry_only_not_for_production,top_panel_depth,Gotowa głębokość wieńca górnego,given,299,mm,length,input:top_panel_depth,DEC-60
+001,geometry_only_not_for_production,top_back_gap,Przerwa między wieńcem a HDF,calculated,1,mm,length,320 - 20 - 299,DEC-54;DEC-58;DEC-60

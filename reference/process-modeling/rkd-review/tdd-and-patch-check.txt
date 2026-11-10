@@ -1,0 +1,15 @@
+RECONSTRUCTED_IDENTICAL src/rkd/core/model.py
+RECONSTRUCTED_IDENTICAL src/rkd/core/construction.py
+RECONSTRUCTED_IDENTICAL src/rkd/adapters/inputs/geometry_json.py
+RECONSTRUCTED_IDENTICAL src/rkd/adapters/production/geometry_csv.py
+RECONSTRUCTED_IDENTICAL src/rkd/application/geometry_report.py
+RECONSTRUCTED_IDENTICAL src/rkd/diagnostics.py
+RECONSTRUCTED_IDENTICAL src/rkd/__main__.py
+RECONSTRUCTED_IDENTICAL tests/core/test_geometry.py
+RECONSTRUCTED_IDENTICAL tests/core/test_geometry_report.py
+RECONSTRUCTED_IDENTICAL examples/geometry-001.json
+RECONSTRUCTED_IDENTICAL tools/check_geometry_mutations.py
+01-core-red.txt causes {"AttributeError: module 'rkd.core.construction' has no attribute 'calculate_geometry'": 6}
+01-core-red.txt summary ['Ran 6 tests in 0.003s', 'FAILED (errors=6)', 'EXIT: 1']
+03-report-red.txt causes {"ModuleNotFoundError: No module named 'rkd.application.geometry_report'": 158, "ModuleNotFoundError: No module named 'rkd.adapters.production.geometry_csv'": 2, "AssertionError: 1 != 0 : /opt/homebrew/opt/python@3.14/bin/python3.14: No module named rkd.__main__; 'rkd' is a package and cannot be directly executed": 5, "AssertionError: 1 != 2 : /opt/homebrew/opt/python@3.14/bin/python3.14: No module named rkd.__main__; 'rkd' is a package and cannot be directly executed": 4}
+03-report-red.txt summary ['Ran 17 tests in 0.420s', 'FAILED (failures=9, errors=160)', 'EXIT: 1']

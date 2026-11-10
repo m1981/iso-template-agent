@@ -1,6 +1,6 @@
 # A-12 — rozpoznanie RKD i pytania do opiekuna kontekstu
 
-2026-11-08. Status: rozpoznanie zakończone; odpowiedzi rozliczono w §6. Zakres z §7 przyjęty przez U; kontrakt A-26 opracowany. Nie zlecono implementacji. Plan i rejestr: [coverage-map.md §8.7–8.8](coverage-map.md#87-zalecenia-i-punkt-wznowienia). To materiał analityczny szablonu, nie nowe wymagania RKD.
+2026-11-08. Status: rozpoznanie zakończone; odpowiedzi rozliczono w §6. Zakres z §7 przyjęty przez U; kontrakt A-26 opracowany. Późniejszą D1 zlecono implementację według pakietu §8; stan przekazania w §8.5. Plan i rejestr: [coverage-map.md §8.7–8.8](coverage-map.md#87-zalecenia-i-punkt-wznowienia). To materiał analityczny szablonu, nie nowe wymagania RKD.
 
 Mandat: U „d1: tak. Zobacz jak to rozumiesz i jak masz pytania do agenta ktory zna dobrze kontekst i historie to napisz pytania”, ze wskazaniem `rkd/src/rkd/core/README.md`. Rozpoznanie tylko do odczytu. Nie zlecono implementacji, zmiany zakresu RKD, wysyłania pytań ani commita.
 
@@ -141,3 +141,97 @@ To koniec A-12 jako rozpoznania i rekomendacji, nie zakończenie pilota. Nie pow
 
 
 **Aktualizacja po decyzji U, 2026-11-08:** „d1 tak wykonaj zgodnie z najpszymi praktyakmi inzynierskimi” przyjmuje opisany zakres i zleca kontrakt. [Kontrakt v0.1](rkd-geometry-contract.md) jest gotowy do przeglądu. §7 zachowuje treść przedstawionej propozycji; szczegóły interfejsu i sprawdzeń rozwija kontrakt. Nie kopiujemy tu jego tabel ani nie uznajemy wykonania dokumentacji za realizację przyrostu.
+
+
+## 8. Przekazanie pilota — pakiet A-27
+
+2026-11-08. **Pakiet przyjęty późniejszą odpowiedzią „D1: tak”.** Wcześniejsze „Dalej” zleciło przygotowanie; D1 zleca jego przekazanie i realizację. [Decyzja](../../project/decisions.md#decyzja-uruchomienia-pilota-rkd--2026-11-08); aktualny stan w §8.5. §1–7 zachowują historię rozpoznania; aktualna podstawa techniczna to kontrakt v0.2, nie wcześniejsza v0.1.
+
+### 8.1 Co próbujemy ustalić
+
+To obserwowana próba dostarczenia jednego rzeczywistego wyniku na zapisanym kontekście. Nie jest kontrolowanym eksperymentem porównującym agentów ani dowodem, że szablon powoduje poprawę. Precyzyjne wymagania są wejściem próby. Badamy, czy wykonawca potrafi je wykorzystać, wykryć braki i doprowadzić pracę do odbioru; nie badamy samodzielnego odkrywania technologii stolarskiej.
+
+| Pytanie | Sposób zebrania dowodu | Granica wniosku |
+| --- | --- | --- |
+| Czy zapisane źródła wystarczają do rozpoczęcia i prowadzenia pracy? | Wykonawca przed kodem zapisuje własne rozumienie celu, źródeł, wyłączeń i blokad; późniejsze interwencje mają odsyłacze do konkretnych zdarzeń | Wiedza wyniesiona z poprzednich sesji jest ujawniona; nie nazywamy tej próby wznowieniem bez historii |
+| Co mechaniczne kontrole rzeczywiście wykryły? | Powiązanie wykrytego błędu z testem i uruchomieniem; osobno celowe mutacje, naturalne pomyłki i ustalenia przeglądu | Zielony test ani brak naturalnego błędu nie dowodzi skuteczności kontroli w innych sytuacjach |
+| Czy operator potrafi prowadzić zadanie z krótkiego stanu pracy? | Przy gotowości technicznej pokazujemy stan i raport; zapisujemy rzeczywistą odpowiedź operatora oraz ewentualne potrzebne objaśnienie | Nie podpowiadamy odpowiedzi przed jej odnotowaniem; późniejsza pomoc pozostaje widoczna. Brak odpowiedzi oznacza „nie sprawdzono” |
+
+Wynik każdego pytania: **zaobserwowano / częściowo / nie zaobserwowano / nie sprawdzono**, z dowodem i ograniczeniem. Nie nadajemy całemu procesowi automatycznego PASS. Odkryta luka jest wynikiem próby, nie powodem do jej ukrycia. Po pierwszym przejściu proponujemy najmniejszą korektę i jej ponowne sprawdzenie. Wznowienie przez nową sesję i jedna zmiana wymagania pozostają późniejszym krokiem roadmapy, bez dopisywania ich teraz do odbioru produktu.
+
+### 8.2 Podstawa i jeden właściciel każdej informacji
+
+Podstawa przekazania: [kontrakt raportu geometrii](rkd-geometry-contract.md) **v0.2**, commit `16ec55e643b784c43407ec7ea0b854535b218734`, tag `baseline-03-kontrakt-pilota-rkd`, SHA-256 `153f3ef80c35d8a449a1a9d3d93af3b00f8466a54f9321ddb9fb8e892704cdfc`. Sam tag nie zatwierdza implementacji. Przy przekazaniu sprawdzić treść z commita, nie polegać na zmiennym pliku roboczym. Nie dodajemy manifestu wejść.
+
+| Informacja | Miejsce utrzymania podczas pilota | Właściciel |
+| --- | --- | --- |
+| Reguły domeny i otwarte kwestie | RKD: [RKD-wymagania.md](../../../rkd/RKD-wymagania.md), istniejące DEC/OQ; zachowują pierwszeństwo | Michał decyduje; agent RKD utrzymuje zapisy w granicach zlecenia i ochrony plików |
+| Techniczna podstawa ograniczonego zadania | Przypięty wyżej kontrakt w iso-template-agent; karta RKD wskazuje wersję, bez przepisywania tabel | Agent prowadzący utrzymuje kontrakt; zmiany objęte eskalacją rozstrzyga Michał |
+| Plan wykonania, stan, blokady, decyzje techniczne, punkt wznowienia | Istniejąca [karta core RKD](../../../rkd/doc/core/karta-pracy.md); README core odsyła do aktualnego zapisu, bez drugiej listy zadań | Agent RKD po zleceniu; aktualny plan RKD może wskazać nowsze miejsce |
+| Kod, dane, testy, wyniki, polecenie odtworzenia, recenzja i odpowiedź odbiorowa | RKD; ścieżki dobiera wykonawca zgodnie ze strukturą i wskazuje w karcie. Dowody w repo, nie wyłącznie w katalogu tymczasowym | Wykonawca / recenzent zapisują własne wyniki; odbiór wyłącznie Michał |
+| Fakty interwencji | Krótka sekcja w istniejącym zapisie wykonania RKD, format §8.3 | Wykonawca odnotowuje otrzymaną pomoc i odpowiedź; prowadzący zgłasza rozbieżność zapisu |
+| Ocena pilota procesu | Niniejszy §8.5 oraz rejestr §8.8 mapy, tylko wnioski i odsyłacze do dowodów RKD | Agent prowadzący, z oceną użyteczności Michała |
+
+To czasowa granica dwóch repozytoriów: wykonawca potrzebuje dostępu do przypiętego kontraktu. Nie ogłaszamy RKD samowystarczalnym bez tego źródła. Ewentualne przeniesienie kontraktu uzgadniamy osobno, z jednym miejscem dalszych zmian i historią; nie prowadzimy dwóch żywych kopii.
+
+**Zmiana podczas pracy:** wskazać problem i wpływ na kontrakt, testy oraz wynik; zastosować istniejący kontrakt decyzji. Poprawkę kontraktu utrwalić jako nową wersję, a w karcie RKD jawnie zmienić podstawę po właściwym rozstrzygnięciu. Dotychczasowe wyniki zachować jako historyczne i powtórzyć zależne sprawdzenia. Nie przełączać źródła bez zapisania wpływu. To ustalenie pracy z plikami, jeszcze nie automatyczna bramka API ani wdrożone W5 w RKD.
+
+### 8.3 Granice pomocy i lekki zapis interwencji
+
+| Uczestnik | Robi sam | Nie rozstrzyga za innych |
+| --- | --- | --- |
+| Wykonawca RKD | Czyta źródła, układa plan, dobiera szczegóły kodu/testów, pracuje TDD, diagnozuje błędy, utrzymuje stan i zgłasza luki | Nie zmienia DEC, zakresu, tolerancji i odbioru po zobaczeniu wyniku |
+| Prowadzący pilota w iso-template-agent | Sprawdza zgodność z celem, rozlicza pytania o kontrakt, ocenia dowody i wpływ zmian; przygotowuje decyzję operatorowi | Nie dyktuje kolejnych funkcji ani nie poprawia potajemnie rozwiązania; nie odbiera za Michała |
+| Recenzent | Otrzymuje źródła, badaną wersję i zakres kontroli; sprawdza krytyczne obliczenia, testy i rozliczenie ustaleń | Nie traktuje samej odrębnej sesji jako gwarancji niezależności; nie przejmuje autorstwa ani odbioru |
+| Michał | Zleca realizację, rozstrzyga sprawy poza mandatem, sprawdza użyteczność i podejmuje odbiór | Nie musi wybierać nazw funkcji, odtwarzać historii ani pilnować każdej zależności |
+
+Prowadzący nie udziela rozwiązania z wyprzedzeniem tylko po to, żeby próba przebiegła gładko. Jeśli zauważy błąd, konflikt lub ryzyko, zgłasza go od razu; nie pozwala kontynuować błędu dla „czystości eksperymentu”. Wykonawca bada problem i pracuje dalej w niezależnym zakresie. Pytania są dozwolone i nie stanowią automatycznie porażki: mogą poprawnie ujawnić potrzebną decyzję właściciela.
+
+Dla **faktycznej dodatkowej pomocy**, nie każdego polecenia narzędzia, zapisujemy jeden krótki wpis:
+
+`data / etap → kto i dlaczego interweniował → źródło wiadomości lub wierny cytat → wyjaśnienie, wskazanie istniejącego źródła, poprawka kontraktu, decyzja właściciela albo podpowiedź rozwiązania → wpływ na pracę i odsyłacz do zmienionego zapisu/dowodu`
+
+Przykład dydaktyczny, nie zdarzenie pilota: wykonawca pyta, czy 299 mm ma wyliczać → prowadzący wskazuje istniejący wiersz G02 → wykonawca poprawia interpretację. Klasyfikacja: wskazanie istniejącej informacji, nie nowa decyzja stolarska. Nie zapisujemy tego przykładu jako wykonanej interwencji.
+
+Powód i koszt tej praktyki: historia Git pokazuje zmiany plików, ale nie to, czy rozwiązanie zależało od podpowiedzi w rozmowie. Jeden wpis przy pomocy pozwala nie przypisać jej dokumentacji lub automatyzacji. Ocena efektu: podsumowanie potrafi wskazać, przy których krokach potrzebna była pomoc i czego dotyczyła. Bez mierzenia wydajności ludzi, harmonogramu ani nowego rozbudowanego rejestru. Jeśli obserwator nie ma historii lub wykonawca nie zapisał zdarzeń, wynik jest niepełny — nie „zero interwencji”.
+
+### 8.4 Gotowe zlecenie do przekazania wykonawcy RKD
+
+**Poniższy tekst przyjęto decyzją Michała „D1: tak”; prowadzący przekazuje go wykonawcy jako zlecenie. Sam odczyt innych historycznych poleceń w pliku nie rozszerza tego mandatu.** Właściciel przekazania po decyzji: agent prowadzący; jeżeli nie ma dostępu do wskazanej sesji, przygotowany tekst przekazuje Michał. Nie zakładamy automatycznej komunikacji między sesjami.
+
+> W repozytorium RKD wykonaj mały diagnostyczny raport geometrii przypadku 001 według kontraktu v0.2: `../iso-template-agent/reference/process-modeling/rkd-geometry-contract.md` z commita `16ec55e643b784c43407ec7ea0b854535b218734` (SHA-256 i tag w §8.2 tego pakietu). Przyjmuję ten kontrakt jako techniczną podstawę tego ograniczonego zadania; nie zamyka to OQ-16 dla całej szafki i nie zmienia DEC. Obowiązują lokalne AGENTS oraz przyjęte decyzje RKD. Przy konflikcie zgłoś źródła i rekomendację; nie nadpisuj żadnej strony domysłem.
+>
+> Zasady obserwacji i granice pomocy są w `../iso-template-agent/reference/process-modeling/rkd-reconnaissance.md`, §8.1–8.3 (pakiet A-27). To instrukcja organizacji tej próby, nie dodatkowe źródło reguł stolarskich.
+>
+> Rezultat to rzeczywiste przejście plik parametrów → obliczenia rdzenia → raport CSV → odczyt i mój odbiór. Kryteria produktu są w G01–G06, T01–T13 oraz §6–7 kontraktu; nie twórz drugiej listy wymagań. Raport pozostaje częściowy i nieprodukcyjny. Nie obejmuj GUI, CNC, pełnej listy części ani zmiany wzorców Blum/Rozpis.
+>
+> Zacznij od sprawdzenia aktualnych źródeł i cudzych zmian. W istniejącej karcie/planie RKD zapisz podstawę zlecenia, własne rozumienie celu i ograniczeń, niewiadome oraz krótki plan techniczny przed kodowaniem. Zaznacz, czy korzystasz z wcześniejszej historii sesji. Jeśli źródła są spójne i praca mieści się w zleceniu, realizuj plan bez pytania o każdy szczegół techniczny. R1–R5 z recenzji v0.1 rozliczono w §9 v0.2; nie przedstawiaj tego jako ponownej recenzji ani wykonanych testów produktu.
+>
+> Dobierz implementację zgodnie z istniejącym szkieletem i §7 kontraktu. Pracuj TDD, zapisz rzeczywiste RED/GREEN, regresję, wymagane sprawdzenia czułości oraz powiązanie scenariuszy kontraktu z testami. Oczekiwania obliczeń mają wynikać z DEC/kontraktu, nie z badanego kodu. Zachowaj odtwarzalne dowody wraz z badaną wersją kodu i danymi; sam commit nie opisuje niezatwierdzonych zmian roboczych. Użyj istniejących miejsc zapisów RKD; nie instaluj nowego szablonu procesu, API ani Flowable.
+>
+> Utrzymuj krótki stan: co wykonane, co pozostało, co blokuje, najbliższy krok i decyzja właściciela, jeśli potrzebna. Dodatkowe wyjaśnienia/podpowiedzi i decyzje otrzymane podczas pracy zapisuj krótko według §8.3 pakietu. Nie ukrywaj ich, nie przerywaj poprawnej samodzielnej pracy tylko po to, aby otrzymać instrukcję prowadzącego.
+>
+> Na końcu przygotuj zmiany i dowody do odrębnego przeglądu oraz podaj sprawdzone polecenie uruchomienia raportu i ograniczenia. Nie deklaruj, że przegląd już się odbył; prowadzący organizuje osobne zadanie recenzenta i rozliczenie ustaleń. Do czasu rzeczywistego przeglądu i mojej odpowiedzi odbiorowej odpowiednio oznacz stan. Odbioru T12 nie wykonuj za mnie. Nie zmieniaj chronionych źródeł, cudzych zmian ani innych repozytoriów. Commit tylko na moje osobne polecenie, bez pushu lub produkcji.
+
+**Granica wejścia w ten krok:** kontrakt v0.2 jest przygotowany i przyjęty D1 do wykonania; adresat potwierdzony w §8.5. Wyniki produktu pozostają do dostarczenia. Osobna recenzja implementacji będzie miała określony przedmiot i wersję po powstaniu kodu; niniejszy pakiet nie potwierdza dostępności konkretnego recenzenta.
+
+### 8.5 Stan próby i sprawy odłożone
+
+**Status: D1 przyjęta, zlecenie dostarczone narzędziem send_message_to_thread (Z-104); wykonanie pozostaje po stronie RKD.** Adresat: sesja `01a1798b-65ec-74c1-aaae-432ca88ce16d`, potwierdzona jej zapisami utworzenia szkieletu RKD, odpowiedzi na pytania i recenzji kontraktu. Stan wyników opisujemy dopiero po odpowiedzi wykonawcy. Wszystkie trzy pytania z §8.1 mają stan „nie sprawdzono”. Weryfikacja dokumentów A-27 nie jest wynikiem pilota.
+
+- Agent prowadzący: odczytać odpowiedź/wynik wykonawcy, następnie przygotować przegląd konkretnej wersji; zlecenie już przekazane, nie pytać ponownie o D1.
+- Agent prowadzący: po przygotowaniu kodu określić zadanie recenzenta i rozliczyć wyniki z wykonawcą; nie uznawać wcześniejszej recenzji kontraktu za recenzję programu.
+- Michał: odbiór T12 na działającym wyniku. Kwestie pełnej produkcji i dalszych modułów wracają dopiero przed zależnymi pracami.
+- Agent prowadzący: po pierwszym przejściu opracować ocenę na dowodach RKD, a potem rekomendację próby wznowienia/zmiany. Bez automatycznego rozszerzania obecnego przyrostu i bez wymyślonych progów sukcesu.
+
+
+**Obserwacja 2026-11-09 — Z-105:** zakończenie tury wykonawcy nie jest zakończeniem przyrostu. Końcowa odpowiedź wróciła do recenzji kontraktu i deklaruje mandat tylko do odczytu, mimo wcześniejszego przyjęcia implementacji i zapisania planu/kodu. Odczytano [log integracji 23/23, exit 0](../../../rkd/evidence/geometry-001/04-integration.txt), bez ponownego uruchomienia. Karta pozostaje przy planie i statusie początkowym; nie otrzymaliśmy rozliczenia całej pracy ani podstawy do odbioru. Prowadzący poprosił wykonawcę o chronologię i stan; przyczyna rozbieżności nie jest jeszcze ustalona. To interwencja dotycząca mandatu i raportowania, nie podpowiedź implementacji. Dopiero po odpowiedzi można ustalić korektę. Przypięty kontrakt zachowuje historyczny stan z przygotowania; późniejszą zgodę i aktualny stan pokazują decyzja uruchomienia oraz karta RKD. Nie zmieniono kontraktu ani jego SHA w trakcie próby.
+
+
+**Rozliczenie i kontynuacja — 2026-11-09, Z-106:** wykonawca po odczycie chronologii potwierdził, że nie było nowego zlecenia zmieniającego zakres. Po GREEN 23 testów i kompakcji wrócił błędnie do dawnej recenzji; uznał końcowe „nie zmieniłem plików” za nieprawdziwe dla całej tury. Prowadzący niezależnie potwierdził metadane kompakcji 17:57:04 UTC; przyczynę błędu podaje wykonawca. Pozostałe prace według niego: pięć mutacji, regresja, trwały CSV, identyfikacja wersji dowodów i mapowanie T, aktualizacja karty/README oraz ochrona cudzych zmian. Odrębny przegląd i T12 nadal przed nami. Prowadzący przekazał kontynuację istniejącego zlecenia, z zapisem tej interwencji w RKD; ograniczenie tylko do odczytu na czas wyjaśnienia zakończone. Nie potrzeba ponownej D1. To dowód utraty celu mimo zapisanego planu; nie dowodzi jeszcze skuteczności przyszłej poprawki procesu. Obecne odczytanie stanu przez prowadzącego wykryło rozbieżność, nie zapobiegło jej mechanicznie.
+
+
+**Dostawa po kontynuacji — 2026-11-09, Z-107:** wykonawca zgłosił gotowość do odrębnego przeglądu. [Pakiet dowodów RKD](../../../rkd/evidence/geometry-001/README.md) zawiera RED/GREEN, końcowe 23+19 testów, 5/5 mutacji, raport CSV, patch i odtworzenie; liczby to na tym etapie wyniki wykonawcy. Prowadzący sprawdził 42/42 SHA-256 plików z source-version.txt (skrót tego zapisu: `63e86b9dac09532fd4d70ffeae5acef0c64b19baf56fcd583956b0aa2675d196`). Osobny recenzent `review_rkd_geometry` otrzymał konkretne źródła i wersję, bez historii projektowania, z prawem uruchomień wyłącznie na kopii; wynik oczekuje. To nie gwarantuje niezależności rozumowania ani nie zastępuje T12. Brak zgody na commit/push. Wcześniejszy błąd ciągłości pozostaje wynikiem pilota, nie znika po uzupełnieniu dostawy.
+
+
+**Wynik odrębnego przeglądu — 2026-11-09, Z-108:** [raport](rkd-review/report.md) ocenia przypiętą dostawę jako gotową technicznie do T12, bez wykrytych blokerów. Recenzent odtworzył testy 23+19, mutacje 5/5 oraz identyczny CSV i wykonał osiem własnych grup prób. Nie potwierdza to całego procesu, produkcji ani historycznej chronologii TDD; ograniczenia są w raporcie. Wykonawca otrzymał wynik z poleceniem dopisania datowanej informacji w stanie RKD, bez zmiany kodu lub historycznego source-version.txt. Aktualny krok: Michał odczytuje [rzeczywisty CSV](../../../rkd/evidence/geometry-001/report-001.csv), własnymi słowami interpretuje wynik i podejmuje decyzję o użyteczności. Nie przedstawiono jeszcze odpowiedzi operatora; G06/T12 otwarte. Trzecie pytanie procesu o czytelność pozostaje nie sprawdzone, a błąd ciągłości z Z-105–106 zachowujemy w ocenie pierwszego pytania.

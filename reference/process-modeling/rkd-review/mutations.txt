@@ -1,0 +1,614 @@
+Python 3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]
+COMMAND ['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', 'tools/check_geometry_mutations.py']
+CWD /private/tmp/rkd-geometry-review-20261109
+EXIT 0
+CONTRACT: v0.2, 16ec55e643b784c43407ec7ea0b854535b218734
+PYTHON: 3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]
+SOURCE_SHA256: 95ab45e7c5be2ff67790838eabeddfdcbef15be31f37d4ab22c280882d6f1e9c
+COMMAND: /opt/homebrew/opt/python@3.14/bin/python3.14 -B -m unittest discover -s tests/core -p test_geometry.py -v
+
+BASELINE (isolated copy)
+test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) ... ok
+test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove) ... ok
+test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height) ... ok
+test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset) ... ok
+test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance) ... ok
+test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+EXIT: 0
+
+MUTATION: M1 omit_side_clearance
+--- src/rkd/core/construction.py
++++ M1 omit_side_clearance
+@@ -16,7 +16,7 @@
+         GeometryQuantity("internal_width", "Światło między bokami", "calculated",
+                          w - 2 * t, "length", f"{sw} - 2 * {st}", ("DEC-54", "DEC-55")),
+         GeometryQuantity("back_width", "Szerokość HDF przed wycięciami", "calculated",
+-                         w - 2 * t + 2 * gs - 2 * cs, "length",
++                         w - 2 * t + 2 * gs, "length",
+                          f"{sw} - 2 * {st} + 2 * {sgs} - 2 * {scs}", ("DEC-54", "DEC-55", "DEC-57")),
+         GeometryQuantity("back_height", "Wysokość HDF przed wycięciami", "calculated",
+                          (h - ct) - (t - gb), "length", f"({sh} - {sct}) - ({st} - {sgb})", ("DEC-54", "DEC-59")),
+test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) ... 
+  test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) (quantity='back_width') ... FAIL
+test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove) ... FAIL
+test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height) ... FAIL
+test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset) ... FAIL
+test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance) ... FAIL
+test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width) ... FAIL
+
+======================================================================
+FAIL: test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) (quantity='back_width')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 40, in test_T01_nominal_values_bases_sources_and_expressions
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        (row.quantity_id, row.label, row.kind, row.value, row.basis, row.source_decisions),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (*expected[:3], Decimal(expected[3]), expected[4], expected[6]),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: ('bac[52 chars]ted', Decimal('582'), 'length', ('DEC-54', 'DEC-55', 'DEC-57')) != ('bac[52 chars]ted', Decimal('580'), 'length', ('DEC-54', 'DEC-55', 'DEC-57'))
+
+First differing element 3:
+Decimal('582')
+Decimal('580')
+
+  ('back_width',
+   'Szerokość HDF przed wycięciami',
+   'calculated',
+-  Decimal('582'),
+?             ^
+
++  Decimal('580'),
+?             ^
+
+   'length',
+   ('DEC-54', 'DEC-55', 'DEC-57'))
+
+======================================================================
+FAIL: test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 67, in test_T11_bottom_groove
+    self.check_synthetic("bottom_groove_depth", 8, {"back_bottom": 10, "back_height": 988})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[50 chars]l('582'), 'back_height': Decimal('988'), 'back[303 chars]'1')} != {'int[50 chars]l('580'), 'back_height': Decimal('988'), 'back[303 chars]'1')}
+  {'back_bottom': Decimal('10'),
+   'back_front': Decimal('300'),
+   'back_height': Decimal('988'),
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+-  'back_width': Decimal('582'),
+?                           ^
+
++  'back_width': Decimal('580'),
+?                           ^
+
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+======================================================================
+FAIL: test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 58, in test_T11_height
+    self.check_synthetic("cabinet_height", 1001, {"back_top": 999, "back_height": 990})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[50 chars]l('582'), 'back_height': Decimal('990'), 'back[302 chars]'1')} != {'int[50 chars]l('580'), 'back_height': Decimal('990'), 'back[302 chars]'1')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('300'),
+   'back_height': Decimal('990'),
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('999'),
+-  'back_width': Decimal('582'),
+?                           ^
+
++  'back_width': Decimal('580'),
+?                           ^
+
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+======================================================================
+FAIL: test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 61, in test_T11_offset
+    self.check_synthetic("back_front_offset_from_rear", 21, {
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "back_front": 299, "back_rear": 302, "groove_front": 299,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "groove_rear": 303, "top_back_gap": 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[50 chars]l('582'), 'back_height': Decimal('989'), 'back[302 chars]'0')} != {'int[50 chars]l('580'), 'back_height': Decimal('989'), 'back[302 chars]'0')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('299'),
+   'back_height': Decimal('989'),
+   'back_rear': Decimal('302'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+-  'back_width': Decimal('582'),
+?                           ^
+
++  'back_width': Decimal('580'),
+?                           ^
+
+   'groove_front': Decimal('299'),
+   'groove_rear': Decimal('303'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('0'),
+   'top_panel_depth': Decimal('299')}
+
+======================================================================
+FAIL: test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 70, in test_T11_side_clearance
+    self.check_synthetic("back_side_clearance", 2, {"back_width": 578})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[49 chars]al('582'), 'back_height': Decimal('989'), 'bac[303 chars]'1')} != {'int[49 chars]al('578'), 'back_height': Decimal('989'), 'bac[303 chars]'1')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('300'),
+   'back_height': Decimal('989'),
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+-  'back_width': Decimal('582'),
+?                           -
+
++  'back_width': Decimal('578'),
+?                          +
+
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+======================================================================
+FAIL: test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 55, in test_T11_width
+    self.check_synthetic("cabinet_width", 602, {"internal_width": 566, "back_width": 582})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[50 chars]l('584'), 'back_height': Decimal('989'), 'back[302 chars]'1')} != {'int[50 chars]l('582'), 'back_height': Decimal('989'), 'back[302 chars]'1')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('300'),
+   'back_height': Decimal('989'),
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+-  'back_width': Decimal('584'),
+?                           ^
+
++  'back_width': Decimal('582'),
+?                           ^
+
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('566'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+FAILED (failures=6)
+EXIT: 1
+DETECTED_BY_ASSERTION: True
+
+MUTATION: M2 height_is_top_coordinate
+--- src/rkd/core/construction.py
++++ M2 height_is_top_coordinate
+@@ -19,7 +19,7 @@
+                          w - 2 * t + 2 * gs - 2 * cs, "length",
+                          f"{sw} - 2 * {st} + 2 * {sgs} - 2 * {scs}", ("DEC-54", "DEC-55", "DEC-57")),
+         GeometryQuantity("back_height", "Wysokość HDF przed wycięciami", "calculated",
+-                         (h - ct) - (t - gb), "length", f"({sh} - {sct}) - ({st} - {sgb})", ("DEC-54", "DEC-59")),
++                         (h - ct), "length", f"({sh} - {sct}) - ({st} - {sgb})", ("DEC-54", "DEC-59")),
+         GeometryQuantity("back_thickness", "Grubość HDF", "given",
+                          b, "length", "input:back_thickness", ("DEC-57",)),
+         GeometryQuantity("back_bottom", "Dolna krawędź HDF", "calculated",
+test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) ... 
+  test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) (quantity='back_height') ... FAIL
+test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove) ... FAIL
+test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height) ... FAIL
+test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset) ... FAIL
+test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance) ... FAIL
+test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width) ... FAIL
+
+======================================================================
+FAIL: test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) (quantity='back_height')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 40, in test_T01_nominal_values_bases_sources_and_expressions
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        (row.quantity_id, row.label, row.kind, row.value, row.basis, row.source_decisions),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (*expected[:3], Decimal(expected[3]), expected[4], expected[6]),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Tuples differ: ('bac[42 chars], 'calculated', Decimal('998'), 'length', ('DEC-54', 'DEC-59')) != ('bac[42 chars], 'calculated', Decimal('989'), 'length', ('DEC-54', 'DEC-59'))
+
+First differing element 3:
+Decimal('998')
+Decimal('989')
+
+  ('back_height',
+   'Wysokość HDF przed wycięciami',
+   'calculated',
+-  Decimal('998'),
+?             -
+
++  Decimal('989'),
+?            +
+
+   'length',
+   ('DEC-54', 'DEC-59'))
+
+======================================================================
+FAIL: test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 67, in test_T11_bottom_groove
+    self.check_synthetic("bottom_groove_depth", 8, {"back_bottom": 10, "back_height": 988})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[80 chars]al('998'), 'back_thickness': Decimal('3'), 'ba[273 chars]'1')} != {'int[80 chars]al('988'), 'back_thickness': Decimal('3'), 'ba[273 chars]'1')}
+  {'back_bottom': Decimal('10'),
+   'back_front': Decimal('300'),
+-  'back_height': Decimal('998'),
+?                           ^
+
++  'back_height': Decimal('988'),
+?                           ^
+
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+   'back_width': Decimal('580'),
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+======================================================================
+FAIL: test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 58, in test_T11_height
+    self.check_synthetic("cabinet_height", 1001, {"back_top": 999, "back_height": 990})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[81 chars]l('999'), 'back_thickness': Decimal('3'), 'bac[271 chars]'1')} != {'int[81 chars]l('990'), 'back_thickness': Decimal('3'), 'bac[271 chars]'1')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('300'),
+-  'back_height': Decimal('999'),
+?                            ^
+
++  'back_height': Decimal('990'),
+?                            ^
+
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('999'),
+   'back_width': Decimal('580'),
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+======================================================================
+FAIL: test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 61, in test_T11_offset
+    self.check_synthetic("back_front_offset_from_rear", 21, {
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "back_front": 299, "back_rear": 302, "groove_front": 299,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "groove_rear": 303, "top_back_gap": 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[80 chars]al('998'), 'back_thickness': Decimal('3'), 'ba[272 chars]'0')} != {'int[80 chars]al('989'), 'back_thickness': Decimal('3'), 'ba[272 chars]'0')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('299'),
+-  'back_height': Decimal('998'),
+?                            -
+
++  'back_height': Decimal('989'),
+?                           +
+
+   'back_rear': Decimal('302'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+   'back_width': Decimal('580'),
+   'groove_front': Decimal('299'),
+   'groove_rear': Decimal('303'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('0'),
+   'top_panel_depth': Decimal('299')}
+
+======================================================================
+FAIL: test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 70, in test_T11_side_clearance
+    self.check_synthetic("back_side_clearance", 2, {"back_width": 578})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[80 chars]al('998'), 'back_thickness': Decimal('3'), 'ba[272 chars]'1')} != {'int[80 chars]al('989'), 'back_thickness': Decimal('3'), 'ba[272 chars]'1')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('300'),
+-  'back_height': Decimal('998'),
+?                            -
+
++  'back_height': Decimal('989'),
+?                           +
+
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+   'back_width': Decimal('578'),
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+======================================================================
+FAIL: test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 55, in test_T11_width
+    self.check_synthetic("cabinet_width", 602, {"internal_width": 566, "back_width": 582})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[80 chars]al('998'), 'back_thickness': Decimal('3'), 'ba[272 chars]'1')} != {'int[80 chars]al('989'), 'back_thickness': Decimal('3'), 'ba[272 chars]'1')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('300'),
+-  'back_height': Decimal('998'),
+?                            -
+
++  'back_height': Decimal('989'),
+?                           +
+
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+   'back_width': Decimal('582'),
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('566'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+FAILED (failures=6)
+EXIT: 1
+DETECTED_BY_ASSERTION: True
+
+MUTATION: M3 constant_top_gap
+--- src/rkd/core/construction.py
++++ M3 constant_top_gap
+@@ -1,4 +1,5 @@
+ """Czysty rachunek geometrii z DEC-54–62, bez kwalifikacji do produkcji i I/O."""
++from decimal import Decimal
+ from .model import GeometryInput, GeometryQuantity, decimal_text
+ 
+ 
+@@ -39,5 +40,5 @@
+         GeometryQuantity("top_panel_depth", "Gotowa głębokość wieńca górnego", "given",
+                          p, "length", "input:top_panel_depth", ("DEC-60",)),
+         GeometryQuantity("top_back_gap", "Przerwa między wieńcem a HDF", "calculated",
+-                         d - o - p, "length", f"{sd} - {so} - {sp}", ("DEC-54", "DEC-58", "DEC-60")),
++                         Decimal("1"), "length", f"{sd} - {so} - {sp}", ("DEC-54", "DEC-58", "DEC-60")),
+     )
+test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) ... ok
+test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove) ... ok
+test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height) ... ok
+test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset) ... FAIL
+test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance) ... ok
+test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width) ... ok
+
+======================================================================
+FAIL: test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 61, in test_T11_offset
+    self.check_synthetic("back_front_offset_from_rear", 21, {
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "back_front": 299, "back_rear": 302, "groove_front": 299,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "groove_rear": 303, "top_back_gap": 0,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[340 chars]top_panel_depth': Decimal('299'), 'top_back_gap': Decimal('1')} != {'int[340 chars]top_panel_depth': Decimal('299'), 'top_back_gap': Decimal('0')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('299'),
+   'back_height': Decimal('989'),
+   'back_rear': Decimal('302'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+   'back_width': Decimal('580'),
+   'groove_front': Decimal('299'),
+   'groove_rear': Decimal('303'),
+   'internal_width': Decimal('564'),
+-  'top_back_gap': Decimal('1'),
+?                           ^
+
++  'top_back_gap': Decimal('0'),
+?                           ^
+
+   'top_panel_depth': Decimal('299')}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)
+EXIT: 1
+DETECTED_BY_ASSERTION: True
+
+MUTATION: M4 swap_side_and_bottom_grooves
+--- src/rkd/core/construction.py
++++ M4 swap_side_and_bottom_grooves
+@@ -6,7 +6,7 @@
+     """Kwalifikacja przypadku należy do wejścia; testy mogą badać syntetyczne dane."""
+     w, h, d = data.cabinet_width, data.cabinet_height, data.cabinet_depth
+     t, b = data.panel_thickness, data.back_thickness
+-    gs, gb = data.side_groove_depth, data.bottom_groove_depth
++    gs, gb = data.bottom_groove_depth, data.side_groove_depth
+     cs, ct = data.back_side_clearance, data.back_top_clearance
+     o, g, p = data.back_front_offset_from_rear, data.groove_width, data.top_panel_depth
+     sw, sh, sd, st, sb, sgs, sgb, scs, sct, so, sg, sp = (
+test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) ... ok
+test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove) ... FAIL
+test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height) ... ok
+test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset) ... ok
+test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance) ... ok
+test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width) ... ok
+
+======================================================================
+FAIL: test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 67, in test_T11_bottom_groove
+    self.check_synthetic("bottom_groove_depth", 8, {"back_bottom": 10, "back_height": 988})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[49 chars]al('578'), 'back_height': Decimal('989'), 'bac[303 chars]'1')} != {'int[49 chars]al('580'), 'back_height': Decimal('988'), 'bac[304 chars]'1')}
+Diff is 733 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)
+EXIT: 1
+DETECTED_BY_ASSERTION: True
+
+MUTATION: M5 top_clearance_in_back_width
+--- src/rkd/core/construction.py
++++ M5 top_clearance_in_back_width
+@@ -16,7 +16,7 @@
+         GeometryQuantity("internal_width", "Światło między bokami", "calculated",
+                          w - 2 * t, "length", f"{sw} - 2 * {st}", ("DEC-54", "DEC-55")),
+         GeometryQuantity("back_width", "Szerokość HDF przed wycięciami", "calculated",
+-                         w - 2 * t + 2 * gs - 2 * cs, "length",
++                         w - 2 * t + 2 * gs - ct, "length",
+                          f"{sw} - 2 * {st} + 2 * {sgs} - 2 * {scs}", ("DEC-54", "DEC-55", "DEC-57")),
+         GeometryQuantity("back_height", "Wysokość HDF przed wycięciami", "calculated",
+                          (h - ct) - (t - gb), "length", f"({sh} - {sct}) - ({st} - {sgb})", ("DEC-54", "DEC-59")),
+test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) ... ok
+test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove) ... ok
+test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height) ... ok
+test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset) ... ok
+test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance) ... FAIL
+test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width) ... ok
+
+======================================================================
+FAIL: test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 70, in test_T11_side_clearance
+    self.check_synthetic("back_side_clearance", 2, {"back_width": 578})
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/private/var/folders/r4/9rd28l515q59c0x7h1xwgbvc0000gn/T/rkd-geometry-mutations-shk6xtct/tests/core/test_geometry.py", line 52, in check_synthetic
+    self.assertEqual({r.quantity_id: r.value for r in rows}, expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'int[49 chars]al('580'), 'back_height': Decimal('989'), 'bac[303 chars]'1')} != {'int[49 chars]al('578'), 'back_height': Decimal('989'), 'bac[303 chars]'1')}
+  {'back_bottom': Decimal('9'),
+   'back_front': Decimal('300'),
+   'back_height': Decimal('989'),
+   'back_rear': Decimal('303'),
+   'back_rear_clearance': Decimal('1'),
+   'back_thickness': Decimal('3'),
+   'back_top': Decimal('998'),
+-  'back_width': Decimal('580'),
+?                           -
+
++  'back_width': Decimal('578'),
+?                          +
+
+   'groove_front': Decimal('300'),
+   'groove_rear': Decimal('304'),
+   'internal_width': Decimal('564'),
+   'top_back_gap': Decimal('1'),
+   'top_panel_depth': Decimal('299')}
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1)
+EXIT: 1
+DETECTED_BY_ASSERTION: True
+
+ORIGINAL_UNCHANGED: True
+DETECTED: 5 / 5

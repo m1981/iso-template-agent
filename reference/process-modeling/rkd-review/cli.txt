@@ -1,0 +1,13 @@
+COMMAND ['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', '-m', 'rkd', 'geometry-report', '--input', 'examples/geometry-001.json', '--output', 'reviewed-report.csv']
+CWD /private/tmp/rkd-geometry-review-20261109
+EXIT 0
+STDOUT
+Raport geometrii 001. Wynik częściowy — nie do produkcji
+output=reviewed-report.csv
+input_sha256=e1cf217174e614dc36a5c8994f17c74e9b1b647ffa9b758ab7530b1d48c3096e
+output_sha256=43b07731cae7bfb6e380fc98ccc4e56b3ac3700bd572cb326560c5c1b4a6323f
+
+STDERR
+
+CSV identical to delivered CSV: True
+Independent SHA256: 43b07731cae7bfb6e380fc98ccc4e56b3ac3700bd572cb326560c5c1b4a6323f

@@ -1,0 +1,32 @@
+Python 3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]
+COMMAND ['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', '-m', 'unittest', 'discover', '-s', 'tests/core', '-v']
+CWD /private/tmp/rkd-geometry-review-20261109
+EXIT 0
+test_T01_nominal_values_bases_sources_and_expressions (test_geometry.GeometryCalculationTests.test_T01_nominal_values_bases_sources_and_expressions) ... ok
+test_T11_bottom_groove (test_geometry.GeometryCalculationTests.test_T11_bottom_groove) ... ok
+test_T11_height (test_geometry.GeometryCalculationTests.test_T11_height) ... ok
+test_T11_offset (test_geometry.GeometryCalculationTests.test_T11_offset) ... ok
+test_T11_side_clearance (test_geometry.GeometryCalculationTests.test_T11_side_clearance) ... ok
+test_T11_width (test_geometry.GeometryCalculationTests.test_T11_width) ... ok
+test_G04_precedence_structural_then_metadata_then_case_then_output (test_geometry_report.GeometryReportTests.test_G04_precedence_structural_then_metadata_then_case_then_output) ... ok
+test_G05_input_hash_uses_the_parsed_bytes_without_reread (test_geometry_report.GeometryReportTests.test_G05_input_hash_uses_the_parsed_bytes_without_reread) ... ok
+test_T01_complete_cli_report (test_geometry_report.GeometryReportTests.test_T01_complete_cli_report) ... ok
+test_T02_missing_fields (test_geometry_report.GeometryReportTests.test_T02_missing_fields) ... ok
+test_T03_invalid_types (test_geometry_report.GeometryReportTests.test_T03_invalid_types) ... ok
+test_T04_json_duplicates_unknown_fields_and_extensions (test_geometry_report.GeometryReportTests.test_T04_json_duplicates_unknown_fields_and_extensions) ... ok
+test_T05_metadata (test_geometry_report.GeometryReportTests.test_T05_metadata) ... ok
+test_T06_unsupported_or_nonpositive_dimensions (test_geometry_report.GeometryReportTests.test_T06_unsupported_or_nonpositive_dimensions) ... ok
+test_T07_equivalent_json_and_independent_hashes (test_geometry_report.GeometryReportTests.test_T07_equivalent_json_and_independent_hashes) ... ok
+test_T08_existing_output_and_input_as_target (test_geometry_report.GeometryReportTests.test_T08_existing_output_and_input_as_target) ... ok
+test_T08_existing_symlink_is_not_replaced (test_geometry_report.GeometryReportTests.test_T08_existing_symlink_is_not_replaced) ... ok
+test_T09_missing_input (test_geometry_report.GeometryReportTests.test_T09_missing_input) ... ok
+test_T09_missing_output_directory (test_geometry_report.GeometryReportTests.test_T09_missing_output_directory) ... ok
+test_T09_partial_write_is_not_published (test_geometry_report.GeometryReportTests.test_T09_partial_write_is_not_published) ... ok
+test_T09_two_writers_publish_without_overwrite (test_geometry_report.GeometryReportTests.test_T09_two_writers_publish_without_overwrite) ... ok
+test_T10_failed_second_attempt_does_not_relabel_old_report (test_geometry_report.GeometryReportTests.test_T10_failed_second_attempt_does_not_relabel_old_report) ... ok
+test_T13_arguments_precede_input_io (test_geometry_report.GeometryReportTests.test_T13_arguments_precede_input_io) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.442s
+
+OK

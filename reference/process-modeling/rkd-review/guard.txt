@@ -1,0 +1,28 @@
+Python 3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]
+COMMAND ['/opt/homebrew/opt/python@3.14/bin/python3.14', '-B', '-m', 'unittest', 'tools/guard_test.py', '-v']
+CWD /private/tmp/rkd-geometry-review-20261109
+EXIT 0
+test_decision_outside_last_paragraph_is_rejected (tools.guard_test.CommitHookTest.test_decision_outside_last_paragraph_is_rejected) ... ok
+test_decision_text_inside_verbose_diff_does_not_count (tools.guard_test.CommitHookTest.test_decision_text_inside_verbose_diff_does_not_count) ... ok
+test_decision_with_diacritics_in_key_is_not_accepted (tools.guard_test.CommitHookTest.test_decision_with_diacritics_in_key_is_not_accepted) ... ok
+test_deleting_or_moving_a_protected_file_is_rejected (tools.guard_test.CommitHookTest.test_deleting_or_moving_a_protected_file_is_rejected) ... ok
+test_dropping_a_pattern_does_not_unprotect_files_in_the_same_commit (tools.guard_test.CommitHookTest.test_dropping_a_pattern_does_not_unprotect_files_in_the_same_commit) ... ok
+test_editor_message_with_comments_and_verbose_diff_is_parsed (tools.guard_test.CommitHookTest.test_editor_message_with_comments_and_verbose_diff_is_parsed) ... ok
+test_empty_decision_value_is_rejected (tools.guard_test.CommitHookTest.test_empty_decision_value_is_rejected) ... ok
+test_listing_marks_protected_files_among_all_changes (tools.guard_test.CommitHookTest.test_listing_marks_protected_files_among_all_changes) ... ok
+test_nested_reference_file_is_protected (tools.guard_test.CommitHookTest.test_nested_reference_file_is_protected) ... ok
+test_new_reference_file_with_non_ascii_name_is_protected (tools.guard_test.CommitHookTest.test_new_reference_file_with_non_ascii_name_is_protected) ... ok
+test_other_trailer_containing_the_key_name_is_not_accepted (tools.guard_test.CommitHookTest.test_other_trailer_containing_the_key_name_is_not_accepted) ... ok
+test_protected_change_with_decision_is_accepted (tools.guard_test.CommitHookTest.test_protected_change_with_decision_is_accepted) ... ok
+test_protected_change_without_decision_is_rejected_and_not_committed (tools.guard_test.CommitHookTest.test_protected_change_without_decision_is_rejected_and_not_committed) ... ok
+test_unprotected_change_needs_no_decision_and_is_listed (tools.guard_test.CommitHookTest.test_unprotected_change_needs_no_decision_and_is_listed) ... ok
+test_dropping_a_pattern_does_not_unprotect_files_in_the_same_commit (tools.guard_test.RangeTest.test_dropping_a_pattern_does_not_unprotect_files_in_the_same_commit) ... ok
+test_range_of_accepted_commits_passes (tools.guard_test.RangeTest.test_range_of_accepted_commits_passes) ... ok
+test_root_commit_is_checked_against_empty_tree (tools.guard_test.RangeTest.test_root_commit_is_checked_against_empty_tree) ... ok
+test_unknown_base_checks_only_head (tools.guard_test.RangeTest.test_unknown_base_checks_only_head) ... ok
+test_violation_bypassing_the_hook_is_reported_by_range (tools.guard_test.RangeTest.test_violation_bypassing_the_hook_is_reported_by_range) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 8.225s
+
+OK

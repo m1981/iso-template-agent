@@ -1,0 +1,13 @@
+test_01_complete_csv_against_pinned_contract (__main__.ReviewTests.test_01_complete_csv_against_pinned_contract) ... ok
+test_02_equivalent_decimal_forms (__main__.ReviewTests.test_02_equivalent_decimal_forms) ... ok
+test_03_decimal_differences_rejected_without_rounding (__main__.ReviewTests.test_03_decimal_differences_rejected_without_rounding) ... ok
+test_04_error_precedence (__main__.ReviewTests.test_04_error_precedence) ... ok
+test_05_symlinks_and_hardlink (__main__.ReviewTests.test_05_symlinks_and_hardlink) ... ok
+test_06_two_processes_one_target (__main__.ReviewTests.test_06_two_processes_one_target) ... ok
+test_07_write_fsync_link_failures (__main__.ReviewTests.test_07_write_fsync_link_failures) ... ok
+test_08_additional_synthetic_dimensions (__main__.ReviewTests.test_08_additional_synthetic_dimensions) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.823s
+
+OK
