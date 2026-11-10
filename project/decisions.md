@@ -86,6 +86,8 @@ Michał wskazał preferencję: „wolabym nazwac jakos ta ceche/wymiar 1mm w wyl
 
 **Do decyzji o wykonaniu:** rekomendacja — zlecić wykonawcy RKD wdrożenie przygotowanej v0.3 w TDD i w istniejącej karcie pracy, z nowymi dowodami, bez commita/pushu i bez nadpisania starego pakietu. Obecne zlecenie implementacji wskazuje v0.2; „Dalej” w tym kroku dotyczyło przygotowania nowej podstawy. Właściciel decyzji: Michał; po zgodzie prowadzący przypina przekazywaną wersję, a wykonawca aktualizuje kartę RKD. Bez zgody dotychczasowy program pozostaje przy v0.2. Odbiór T12/G06 nadal otwarty i odrębny od zlecenia implementacji. Nie otwieramy dodatkowej decyzji o każdym technicznym szczególe kontraktu.
 
+**Uzupełnienie2026-11-10:** Michał zlecił „commit(y) a potem napisz mi prompt przekazania z briefem oraz mapa plikow do czytania dla agenta”. Zapisano dotychczasowy pakiet w `08eaa12`, a następnie przygotowano [prompt wykonawcy](../reference/process-modeling/rkd-v0.3-handoff.md). To gotowy tekst do bezpośredniego zlecenia przez Michała; nie wysłano go automatycznie i nie zapisano D1 jako przyjętej. Wklejenie przez Michała polecenia z §1 będzie bieżącym mandatem wykonawcy. Lokalny commit dokumentacji LAB nie upoważnia wykonawcy do commita RKD.
+
 ## Rozstrzygnięte
 
 ### D-99 Commit dotychczasowej pracy i wykonanie F5
