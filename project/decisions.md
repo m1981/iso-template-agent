@@ -88,6 +88,21 @@ Michał wskazał preferencję: „wolabym nazwac jakos ta ceche/wymiar 1mm w wyl
 
 **Uzupełnienie2026-11-10:** Michał zlecił „commit(y) a potem napisz mi prompt przekazania z briefem oraz mapa plikow do czytania dla agenta”. Zapisano dotychczasowy pakiet w `08eaa12`, a następnie przygotowano [prompt wykonawcy](../reference/process-modeling/rkd-v0.3-handoff.md). To gotowy tekst do bezpośredniego zlecenia przez Michała; nie wysłano go automatycznie i nie zapisano D1 jako przyjętej. Wklejenie przez Michała polecenia z §1 będzie bieżącym mandatem wykonawcy. Lokalny commit dokumentacji LAB nie upoważnia wykonawcy do commita RKD.
 
+## Decyzja przyjęcia karty pierwszej dostawy boilerplate’u — 2026-11-10
+
+Michał odpowiedział **„D1: tak — przyjmuję kartę v2 jako podstawę dalszego projektowania”** na: „Przyjąć zakres pierwszej dostawy z gwarancją wykrywania, zasadami rozpoznawania plików i podstawy polityki (§4.1–4.2) oraz przypadkami z §5 karty v2 jako kryteriami”. Przyjęta podstawa: [karta v2](../reference/process-modeling/boilerplate-first-delivery-card.md), SHA-256 `24cf42338ccefb0cd73fe4ea69e1e4acda872404af0ba304074ad7bc208e00e0`, plik nieśledzony w Git przy zapisie decyzji; zamknięcie R1–R4 przez recenzenta: [recenzja §5](../reference/process-modeling/boilerplate-first-delivery-review.md#5-ponowny-odczyt-v2--a-40). Tym samym poleceniem Michał zlecił etap 2 (minimalny model informacji i źródeł) z zachowaniem doprecyzowań recenzenta do etapu 3.
+
+Decyzja ustala zakres i gwarancję pierwszej dostawy jako podstawę projektowania. Nie zleca implementacji (etap 4), commita, hooków, blokady zapisu, API ani mechanizmu zgód; nie wybiera miejsca kodu ani technologii. Zapis w prozie, jak decyzje RKD: wzorzec `D-\d{2}` w id.toml nie obejmuje numeru 100, więc nie nadaję nowego D-nn. **Korekta 2026-11-10 (A-43):** w meldunku podałem błędnie, że D-100 kolidowałby z D-10. Recenzja A-42 §4 sprawdziła parser: D-100 nie jest obsługiwany, ale nie jest mylony z D-10. Ten zapis prozą nie jest elementem D modelu śladu i `make check` go nie obejmuje. Parsera nie zmieniamy w tej pracy. Ciągłość: A-41 i Z-129 w jedynym planie/rejestrze laboratoryjnym.
+
+## Doprecyzowanie karty boilerplate’u: widok stanu i zapis kontroli — 2026-11-15
+
+Michał odpowiedział **„d1-d2 tak”** na dwie sprawy zgłoszone 2026-11-10 z [modelu informacji §5](../reference/process-modeling/boilerplate-information-model.md#5-widok-stanu-w-karcie--interpretacja-do-decyzji), dotyczące rozumienia przyjętej karty v2 (SHA-256 `24cf4233…08e00e0`):
+
+- **Widok stanu — przyjęte:** w pierwszej dostawie „widok stanu” z karty §6 to tekstowy wynik walidatora i punkt wznowienia, bez osobnego generatora. Zakres Z1–Z5 i scenariusze S1–S4 bez zmian; karty nie edytujemy.
+- **Zapis kontroli — przyjęte:** agent dopisuje wynik każdej kontroli miejsc albo informację „nie uruchomiono” do zapisów wykonania (`records/checks.md`), a meldunek wskazuje ten wpis. Reguły C-14–C-16 [projektu kontraktu](../reference/process-modeling/boilerplate-control-contract.md) przestają być warunkowe.
+
+Decyzja nie przyjmuje całego projektu kontraktu (wymaga recenzji i osobnego przyjęcia), nie zleca implementacji ani commita. Ciągłość: A-44 i Z-132.
+
 ## Rozstrzygnięte
 
 ### D-99 Commit dotychczasowej pracy i wykonanie F5

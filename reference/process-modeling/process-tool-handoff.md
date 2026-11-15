@@ -487,3 +487,5 @@ Lista trafnie wskazuje granice, ale nie jest listą sześciu blokad całej pracy
 **Kolejny rekomendowany rezultat:** jedna karta pierwszej dostawy, zawierająca wariant wykrywania, repo jako źródło prawdy, trzy scenariusze oraz wyłączenia ochrony tożsamości i produkcji CNC. Dopiero przy niej jedna decyzja o zakresie/gwarancji; pozostałe sprawy wracają w wskazanych powyżej momentach. Nie przyjęto tych rekomendacji w imieniu Michała.
 
 **Utrwalenie:** pakiet A-32–36 i verbatim tworzą jeden spójny commit dokumentacyjny. Zamierzona etykieta Git: `baseline-04-przekazanie-boilerplate`; oznacza punkt odniesienia dokumentacji, nie wydanie produktu, odbiór ani zatwierdzenie propozycji. Dwa zastane, nieśledzone pliki wejściowe użytkownika pozostają poza commitem. Brak pushu.
+
+**Wykonanie, A-37:** karta pierwszej dostawy zapisana w [boilerplate-first-delivery-card.md](boilerplate-first-delivery-card.md); decyzja o zakresie i gwarancji należy do Michała.
